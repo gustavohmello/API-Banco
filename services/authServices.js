@@ -9,37 +9,39 @@ const register = async (data) => {
         throw new Error("Nome, email, e senha são obrigatorios")
     }
 
-    const userExists = await UserActivation.findOne({ Email });
+    const userExists = await User.findOne({ Email });
 
     if (userExists) {
         throw new Error("Já existe um usuário com este email")
     }
-
+    
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    const User = await UserActivation.create({
+    const user = await User.create({
         Name,
         Email,
         CPF,
         password: hashedPassword,
         Telefone,
         Idade,
-        role: role || "User",
+        role: role || "user",
         ativo: true,
     });
 
     return {
-        _id: User._id,
-        Name: User.Name,
-        Email: User.Email,
-        CPF: User.CPF,
-        Telefone: User.Email,
-        Idade: User.Idade,
-        role: User.role,
-        ativo: User.ativo,
+        _id: user._id,
+        Name: user.Name,
+        Email: user.Email,
+        CPF: user.CPF,
+        Telefone: user.Email,
+        Idade: user.Idade,
+        role: user.role,
+        ativo: user.ativo,
     }
 
 }
+
+
 
 const login = async (data) => {
     const { Email, password } = data;
@@ -73,21 +75,21 @@ const login = async (data) => {
         },
         process.env.JWT_SECRET,
         {
-            expiresIn: process.env.JWT_EXPIRES_IN || "1d",
+          expiresIn: process.env.JWT_EXPIRES_IN
         }
     )
-
+    console.log(process.env.JWT_SECRET)
 
     return {
         user: {
-            _id: User._id,
-            Name: User.Name,
-            Email: User.Email,
-            CPF: User.CPF,
-            Telefone: User.Email,
-            Idade: User.Idade,
-            role: User.role,
-            ativo: User.ativo,
+            _id: user._id,
+            Name: user.Name,
+            Email: user.Email,
+            CPF: user.CPF,
+            Telefone: user.Email,
+            Idade: user.Idade,
+            role: user.role,
+            ativo:user.true,
 
         },
         token,
